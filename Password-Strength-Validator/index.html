@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Passcheck — Real-Time Password Strength</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<main class="wrap">
+  <header class="intro">
+    <p class="eyebrow">Client-side only &middot; nothing leaves this page</p>
+    <h1>Passcheck</h1>
+    <p class="intro__sub">Type a password and watch it get scored against real cracking behavior — not just a length counter.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="formTitle">
+    <h2 id="formTitle" class="sr-only">Password strength form</h2>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="field__input-row">
+        <input
+          type="password"
+          id="password"
+          name="password"
+          autocomplete="new-password"
+          placeholder="Start typing..."
+          aria-describedby="strengthLabel"
+        />
+        <button type="button" id="toggleVisibility" class="visibility-btn" aria-label="Show password">
+          <svg id="eyeIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="meter" role="status" aria-live="polite">
+      <div class="meter__track">
+        <div class="meter__fill" id="meterFill"></div>
+      </div>
+      <div class="meter__row">
+        <span class="meter__label" id="strengthLabel">Enter a password</span>
+        <span class="meter__score" id="scoreText"></span>
+      </div>
+    </div>
+
+    <ul class="rules" id="rules">
+      <li class="rule" data-rule="length">
+        <span class="rule__icon" aria-hidden="true"></span>
+        <span class="rule__text">At least 8 characters (12+ recommended)</span>
+      </li>
+      <li class="rule" data-rule="lower">
+        <span class="rule__icon" aria-hidden="true"></span>
+        <span class="rule__text">One lowercase letter</span>
+      </li>
+      <li class="rule" data-rule="upper">
+        <span class="rule__icon" aria-hidden="true"></span>
+        <span class="rule__text">One uppercase letter</span>
+      </li>
+      <li class="rule" data-rule="number">
+        <span class="rule__icon" aria-hidden="true"></span>
+        <span class="rule__text">One number</span>
+      </li>
+      <li class="rule" data-rule="symbol">
+        <span class="rule__icon" aria-hidden="true"></span>
+        <span class="rule__text">One symbol (!@#$...)</span>
+      </li>
+      <li class="rule" data-rule="common">
+        <span class="rule__icon" aria-hidden="true"></span>
+        <span class="rule__text">Not a commonly leaked password</span>
+      </li>
+      <li class="rule" data-rule="repeat">
+        <span class="rule__icon" aria-hidden="true"></span>
+        <span class="rule__text">No long repeated or sequential runs (aaa, 1234, abcd)</span>
+      </li>
+    </ul>
+
+    <p class="crack-time" id="crackTime"></p>
+  </section>
+
+  <footer class="foot-note">
+    All scoring runs in your browser via JavaScript. No password is ever transmitted, logged, or stored.
+  </footer>
+</main>
+
+<script src="js/common-passwords.js"></script>
+<script src="js/validator.js"></script>
+</body>
+</html>

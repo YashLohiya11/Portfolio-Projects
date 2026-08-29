@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fieldstore — Cart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="logo" href="#">Fieldstore</a>
+    <button class="cart-toggle" id="cartToggle" aria-label="Open cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M3 3h2l.4 2M7 13h10l3-8H5.4M7 13L5.4 5M7 13l-2 5h13" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="9" cy="21" r="1"/>
+        <circle cx="18" cy="21" r="1"/>
+      </svg>
+      <span>Cart</span>
+      <span class="cart-toggle__count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap layout">
+
+  <section class="catalog" aria-label="Product catalog">
+    <div class="catalog__head">
+      <h1>Field Kit</h1>
+      <p class="catalog__sub">Everyday carry gear, priced to reward buying more of what you actually use.</p>
+    </div>
+
+    <div class="grid" id="productGrid"><!-- product cards injected by cart.js --></div>
+  </section>
+
+  <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart">
+    <div class="cart-panel__head">
+      <h2>Your cart</h2>
+      <button class="cart-panel__close" id="cartClose" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty" id="cartEmpty">Your cart is empty. Add something from the Field Kit.</p>
+      <div id="cartItemsList"></div>
+    </div>
+
+    <div class="cart-summary">
+      <div class="row">
+        <span>Subtotal</span>
+        <span id="subtotal">$0.00</span>
+      </div>
+      <div class="row row--discount" id="discountRow" hidden>
+        <span id="discountLabel">Volume discount</span>
+        <span id="discountAmount">&minus;$0.00</span>
+      </div>
+      <div class="row">
+        <span>Shipping</span>
+        <span id="shipping">$0.00</span>
+      </div>
+      <div class="row row--total">
+        <span>Total</span>
+        <span id="total">$0.00</span>
+      </div>
+      <p class="shipping-note" id="shippingNote"></p>
+      <button class="checkout-btn" id="checkoutBtn" disabled>Checkout</button>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>
