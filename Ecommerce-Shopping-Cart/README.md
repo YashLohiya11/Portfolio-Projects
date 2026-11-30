@@ -1,67 +1,40 @@
-# Fieldstore — Interactive E-Commerce Shopping Cart
+# Fieldstore: shopping cart
 
-A dynamic frontend shopping cart built with vanilla HTML, CSS, and
-JavaScript — no frameworks, no build step, no backend. Demonstrates
-real-time DOM manipulation, client-side cart state, and pricing logic
-that reacts instantly to quantity changes.
+A front-end shopping cart in plain HTML, CSS and JavaScript, with no framework, build step or backend. It's a demo of
+DOM rendering, client-side state and pricing rules that update as you change quantities.
 
-## What's inside
+## Features
 
-- **Product catalog** rendered from a static JS data array (6 items),
-  each with an "Add to cart" button that becomes a quantity stepper
-  once added.
-- **Slide-out cart panel** with a scrim overlay, keyboard `Esc` to
-  close, and a live item-count badge on the cart toggle.
-- **Real-time totals** — subtotal, volume discount, shipping, and
-  grand total all recalculate on every quantity change with no page
-  reload.
-- **Volume pricing** — buying 3+ of the same item applies a 10%
-  discount to that line; 5+ applies 15%.
-- **Free shipping threshold** — orders reaching $75 (after discount)
-  automatically waive the $6.50 flat shipping fee, with a live
-  "add $X more for free shipping" nudge.
-- **Cart persistence** — cart state is saved to `localStorage`, so a
-  page refresh doesn't lose the cart.
-- **Checkout** (demo) — clears the cart and shows a confirmation toast;
-  there's no real payment processing, this is a frontend demo.
+- Six products rendered from a JavaScript array. "Add to cart" turns into a quantity stepper once an item is in the
+  cart.
+- A slide-out cart panel with an overlay, `Esc` to close and an item-count badge.
+- Subtotal, discount, shipping and total recalculate on every change.
+- Volume pricing per line: 10% off at 3 or more of the same item, 15% off at 5 or more.
+- Shipping is a flat $6.50 and becomes free once the order reaches $75 after discounts. The cart shows how much more
+  you need for free shipping.
+- The cart is saved to `localStorage`, so a reload keeps it.
+- Checkout is a demo: it clears the cart and shows a confirmation. There is no payment.
 
 ## Run it
 
-No build step — just open `index.html` in a browser, or serve the
-folder locally:
+Open `index.html`, or serve the folder:
 
 ```bash
-python3 -m http.server 8000
-# then open http://localhost:8000
+python3 -m http.server 8000     # then open http://localhost:8000
 ```
 
-## Files
+## How it works
 
-| File | Purpose |
+| File | Role |
 |---|---|
-| `index.html` | Page structure: product grid, cart panel, summary |
-| `css/style.css` | All styling — design tokens, cards, cart panel, responsive rules |
-| `js/products.js` | Static product catalog + pricing/discount config |
-| `js/cart.js` | All cart logic: state, rendering, event delegation, persistence |
+| `index.html` | Product grid, cart panel and order summary |
+| `css/style.css` | Design tokens, cards, cart panel, responsive layout |
+| `js/products.js` | Product catalog, discount tiers and shipping settings |
+| `js/cart.js` | Cart state, rendering, event handling and persistence |
 
-## How the cart logic works
+The cart is a single `Map` of product ID to quantity. Every change goes through one function, `setQuantity()`, which
+updates the map, re-renders the grid and the cart panel, and saves to `localStorage`. With one place where the cart
+can change, the UI and the state can't drift apart.
 
-Cart state lives in a single `Map` (`productId → quantity`) inside
-`cart.js`. Every mutation goes through one function, `setQuantity()`,
-which updates the map, re-renders both the product grid and the cart
-panel from scratch, and writes the new state to `localStorage`. This
-keeps the UI and the underlying state impossible to get out of sync —
-there's exactly one place where the cart can change.
-
-Click handling uses event delegation: a single listener on the product
-grid and one on the cart panel catch clicks on any current or
-future-rendered button, so re-rendering the DOM never leaves stale
-listeners behind.
-
-## Testing
-
-This project was verified with an automated headless-browser (jsdom)
-test suite covering: initial render, add-to-cart, quantity increments
-across both discount tiers, discount math, free-shipping threshold
-math, item removal, multi-product carts, checkout clearing state, and
-`localStorage` persistence across a simulated reload.
+Clicks are handled with event delegation: one listener on the product grid and one on the cart panel. Re-rendering
+the buttons never leaves stale listeners behind.
