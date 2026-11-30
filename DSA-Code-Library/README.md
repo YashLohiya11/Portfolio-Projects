@@ -1,48 +1,34 @@
-# Comprehensive DSA Code Library (C++)
+# DSA Code Library (C++)
 
-A centralized, header-only algorithmic library covering linear and
-non-linear data structures, graph algorithms, and searching/sorting
-routines — built with modern C++17 templates so every structure works
-with any comparable type.
+A header-only C++17 library of common data structures and algorithms. The containers are templates, so they work with
+any comparable type, and any single header can be dropped into another project without a linking step.
 
-## What's inside
+## Contents
 
-| Module | File | Highlights |
+| Module | File | Details |
 |---|---|---|
-| AVL Tree | `include/AVLTree.hpp` | Self-balancing BST, O(log n) insert/remove/search, rotations |
-| Hash Map | `include/HashMap.hpp` | Separate chaining, auto-resize at 0.75 load factor |
-| Stack | `include/Stack.hpp` | Dynamic-array LIFO, O(1) push/pop |
-| Queue | `include/Queue.hpp` | Linked-list FIFO, O(1) enqueue/dequeue |
-| Graph | `include/Graph.hpp` | Dijkstra's shortest path, Prim's MST |
-| Sorting | `include/Sorting.hpp` | QuickSort, MergeSort, HeapSort |
-| Searching | `include/Searching.hpp` | Linear search, iterative & recursive binary search |
+| AVL tree | `include/AVLTree.hpp` | Self-balancing BST with rotations; O(log n) insert, remove and search |
+| Hash map | `include/HashMap.hpp` | Separate chaining, resizes at a 0.75 load factor |
+| Stack | `include/Stack.hpp` | Dynamic-array LIFO, O(1) push and pop |
+| Queue | `include/Queue.hpp` | Linked-list FIFO, O(1) enqueue and dequeue |
+| Graph | `include/Graph.hpp` | Weighted, directed or undirected; Dijkstra with path reconstruction, Prim's MST |
+| Sorting | `include/Sorting.hpp` | Quicksort, merge sort, heapsort |
+| Searching | `include/Searching.hpp` | Linear search, iterative and recursive binary search |
 
-## Build & run
+## Build and run
 
-Requires a C++17 compiler (g++ 9+ or clang++ 10+) and `make`.
-
-```bash
-make run
-```
-
-This compiles `src/main.cpp`, which links every module together and
-runs a full demo + correctness assertions for each data structure and
-algorithm, printing results to the console.
-
-To build without running:
+Needs g++ 9+ (or clang++ 10+) and `make`.
 
 ```bash
-make
-./bin/dsa_library
-```
-
-To clean build artifacts:
-
-```bash
+make run      # build with -std=c++17 -Wall -Wextra -O2 and run the demo
+make          # build only, binary at bin/dsa_library
 make clean
 ```
 
-## Usage example
+`src/main.cpp` exercises every module and ends each section with an `assert`-backed `[PASS]` line, so it also works
+as a small test suite.
+
+## Example
 
 ```cpp
 #include "include/AVLTree.hpp"
@@ -52,23 +38,11 @@ AVLTree<int> tree;
 tree.insert(50);
 tree.insert(30);
 tree.insert(70);
-bool found = tree.search(30); // true
+bool found = tree.search(30);          // true
 
 Graph g(5);
 g.addEdge(0, 1, 4);
 g.addEdge(1, 2, 3);
-auto distances = g.dijkstra(0); // shortest distance to every vertex
+auto dist = g.dijkstra(0);             // shortest distance to every vertex
+auto path = g.shortestPath(0, 2);      // vertices on the shortest path
 ```
-
-## Design notes
-
-- Everything is header-only (templates), so you can drop any single
-  header into another project with no linking step required.
-- `AVLTree` and `HashMap` are generic (`template <typename T>` /
-  `template <typename K, typename V>`), so they work with `int`,
-  `std::string`, or your own comparable types.
-- `Graph` supports both directed and undirected weighted graphs and
-  exposes both raw distances (`dijkstra`) and full path reconstruction
-  (`shortestPath`).
-- The demo in `src/main.cpp` doubles as a lightweight test suite —
-  each section ends with an `assert`-backed `[PASS]` check.
