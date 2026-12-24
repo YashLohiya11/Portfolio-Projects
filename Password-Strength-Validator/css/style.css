@@ -1,8 +1,6 @@
 /* ============================================================
-   Passcheck — design tokens
-   A security-tool feel: dark terminal-adjacent surface,
-   monospace for the password field itself, clear traffic-light
-   states for weak -> excellent.
+   Passcheck: a dark panel, monospace for the password itself, and
+   traffic-light colours from weak to excellent.
    ============================================================ */
 
 :root {
@@ -18,8 +16,9 @@
   --strong: #4fae5f;
   --excellent: #2fd28c;
 
-  --font-mono: "JetBrains Mono", monospace;
-  --font-body: "Manrope", sans-serif;
+  /* System fonts, so the page makes no outside requests. */
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --radius: 12px;
 }
@@ -55,15 +54,6 @@ body {
 }
 
 /* ---------- Intro ---------- */
-
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--excellent);
-  margin: 0 0 14px;
-}
 
 .intro h1 {
   font-family: var(--font-mono);
@@ -121,7 +111,7 @@ body {
   box-shadow: 0 0 0 3px rgba(47, 210, 140, 0.15);
 }
 
-#password::placeholder { color: #4a5560; }
+#password::placeholder { color: var(--muted); }
 
 .visibility-btn {
   position: absolute;
@@ -142,6 +132,29 @@ body {
 }
 
 .visibility-btn:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+
+.tries {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.tries button {
+  font: 0.78rem var(--font-mono);
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--panel-line);
+  border-radius: 6px;
+  min-height: 28px;
+  padding: 4px 9px;
+  cursor: pointer;
+}
+
+.tries button:hover { border-color: var(--muted); }
 
 /* ---------- Meter ---------- */
 
@@ -263,31 +276,54 @@ body {
 }
 
 .rule.is-pass { color: var(--ink); }
-.rule.is-fail { color: var(--muted); }
+.rule.is-fail { color: var(--ink); }
 
-/* ---------- Crack time ---------- */
+/* ---------- Crack time and what a cracker would spot ---------- */
 
 .crack-time {
-  margin: 20px 0 0;
-  padding-top: 16px;
-  border-top: 1px dashed var(--panel-line);
-  font-family: var(--font-mono);
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+  color: var(--ink);
+  min-height: 1.4em;
+}
+
+.found {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.found:empty { display: none; }
+
+.found li {
   font-size: 0.82rem;
   color: var(--muted);
-  min-height: 1.2em;
+  background: rgba(232, 163, 61, 0.1);
+  border-radius: 6px;
+  padding: 5px 10px;
+  overflow-wrap: anywhere;
 }
+
+.found b { font-family: var(--font-mono); font-weight: 600; color: var(--fair); }
 
 /* ---------- Footer ---------- */
 
 .foot-note {
   margin-top: 22px;
-  text-align: center;
-  font-size: 0.78rem;
-  color: #4a5560;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--muted);
 }
+
+.foot-note p { margin: 0 0 10px; }
+.foot-note a { color: var(--ink); text-underline-offset: 3px; }
 
 /* ---------- Focus & motion ---------- */
 
+a:focus-visible,
 button:focus-visible,
 input:focus-visible {
   outline: 2px solid var(--excellent);
