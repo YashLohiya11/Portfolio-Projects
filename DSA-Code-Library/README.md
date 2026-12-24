@@ -1,7 +1,8 @@
 # DSA Code Library (C++)
 
-A header-only C++17 library of common data structures and algorithms. The containers are templates, so they work with
-any comparable type, and any single header can be dropped into another project without a linking step.
+A header-only C++17 library of common data structures and algorithms. The containers are templates: the tree
+works with any type that can be compared, and the hash map with any key C++ can hash. The graph uses whole-number
+vertices and weights. Any single header can be dropped into another project without a linking step.
 
 ## Contents
 

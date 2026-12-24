@@ -1,42 +1,62 @@
-# Passcheck: password strength validator
+# Passcheck: password strength checker
 
-A browser-based password checker that scores passwords by estimated entropy and known weak patterns, so a password
-can't look strong just by ticking every character-class box at minimum length.
+Shows how long a password would hold out against someone cracking it. It runs entirely in the browser.
 
-## Features
+**[Try it live](https://yashlohiya11.github.io/demos/passcheck/)**
 
-- A strength meter with five levels (Weak, Fair, Good, Strong, Excellent) that updates on every keystroke.
-- Seven live rules: at least 8 characters, lowercase, uppercase, number, symbol, not a common password, and no
-  repeated runs (`aaa`) or sequential runs (`1234`, `abcd`).
-- An estimated crack time based on entropy (`length × log2(character pool)`) at 10 billion guesses per second.
-- A show/hide toggle for the password field.
-- Nothing leaves the page: no form submission, no network requests, and the password is never stored.
+## Why it was rewritten
 
-## Run it
+The first version scored a password by its length and character types. It rated `Password123!` as **Strong** and gave it
+thousands of centuries. In reality that password falls at once, because crackers don't try characters at random: they
+start with leaked passwords and the usual changes to them.
 
-Open `index.html`, or serve the folder:
+The current version works the way a cracker does:
 
-```bash
-python3 -m http.server 8000     # then open http://localhost:8000
-```
+| Password | First version | Now |
+|---|---|---|
+| `Password123!` | Strong, 7,546 centuries | Weak, less than a second |
+| `P@ssw0rd2026!` | Excellent, 709,293 centuries | Weak, less than a second |
+| `mango river cobalt seventeen` | Good | Good, 2 years |
+| `x7#Kp2!vQ9zL` | Strong | Excellent, 97,342 years |
 
 ## How scoring works
 
-1. Each rule is checked on its own.
-2. A password found in the common-password list is capped at Weak, however long it is.
-3. Otherwise the level depends on both the number of rules passed and the entropy in bits. For example, Strong needs
-   6 rules and 60 bits, and Excellent needs all 7 rules and 80 bits.
+1. The password is split into pieces a cracker would recognise: common passwords (also reversed, or with swaps like `@`
+   for `a`), words and names, sequences such as `1234` and `qwerty`, repeats, years and dates. What's left is random.
+2. Each piece gets a price in guesses. A common password costs its rank in the list. A random character costs up to 95.
+3. A dynamic-programming search finds the cheapest way to build the whole password from those pieces.
+4. The level comes from the time that takes at 10 billion guesses a second:
+
+| Level | Holds out for |
+|---|---|
+| Weak | under an hour |
+| Fair | under 30 days |
+| Good | under 10 years |
+| Strong | under 10,000 years |
+| Excellent | longer |
+
+The approach follows [zxcvbn](https://github.com/dropbox/zxcvbn) (Wheeler, USENIX Security 2016). This is a small
+version written from scratch, with no libraries.
+
+## Run it
+
+Open `index.html`. There is no build step, and the page makes no network requests.
+
+```bash
+node --test     # 10 tests for the scoring
+```
 
 | File | Role |
 |---|---|
-| `index.html` | Input, rule list and meter |
-| `css/style.css` | Dark UI with traffic-light strength colours |
-| `js/common-passwords.js` | A sample of 70 commonly leaked passwords |
-| `js/validator.js` | Rule checks, entropy, crack-time estimate and rendering |
+| `index.html`, `css/style.css` | The page |
+| `js/strength.js` | Scoring, with no page code, so the tests can run it in Node |
+| `js/validator.js` | Reads the input and shows the result |
+| `js/common-passwords.js` | The 10,000 most common leaked passwords, from [SecLists](https://github.com/danielmiessler/SecLists) (MIT) |
+| `tests/strength.test.js` | Tests |
 
 ## Limitations
 
-- The crack time is illustrative. It assumes one fixed guess rate for an offline attack and doesn't model a specific
-  hash. Slow hashes such as bcrypt, scrypt and Argon2 would make real estimates much longer.
-- The common-password list is a small sample, not a breach database. A real deployment would check against something
-  like the Have I Been Pwned range API.
+- The time assumes a stolen password with weak protection. Slow hashes such as bcrypt, scrypt and Argon2 make cracking far
+  slower.
+- Words are recognised by how they read, not from a dictionary, so some random letters may be priced as a word.
+- The list is a fixed sample. A real sign-up form should also check a live breach database such as Have I Been Pwned.
